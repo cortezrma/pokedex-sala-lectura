@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sala de lectura · Pokédex del Profe Mike</title>
+  <link rel="stylesheet" href="sala.css">
+</head>
+<body>
+  <header class="barra">
+    <h1>📚 Sala de lectura</h1>
+    <nav class="pestanas" aria-label="Vista">
+      <button class="activa" data-vista="guiones">Guiones</button>
+      <button data-vista="libre">Texto libre</button>
+    </nav>
+    <div class="acciones">
+      <button class="btn" id="abrir-ajustes">🎙️ Voces y avatares</button>
+      <button class="btn" id="abrir-copia">💾 Copia</button>
+    </div>
+  </header>
+
+  <div class="app" id="app">
+    <!-- Lado: calendario y documentos -->
+    <aside class="lado" id="lado">
+      <div class="tarjeta">
+        <div class="cal-cabeza"><h2 id="cal-mes"></h2>
+          <button class="btn chico" id="cal-antes" aria-label="Mes anterior">‹</button>
+          <button class="btn chico" id="cal-sigue" aria-label="Mes siguiente">›</button></div>
+        <div class="cal" id="cal"></div>
+        <div class="cal-leyenda" id="cal-colores"></div>
+        <div class="cal-leyenda"><span><i class="bolita aprobado"></i>aprobado</span><span><i class="bolita sin_aprobar"></i>sin aprobar</span></div>
+      </div>
+      <div class="tarjeta">
+        <div class="ex-cabeza"><h2>Documentos</h2><button class="btn chico" id="g-nuevo">＋ Nuevo</button></div>
+        <div class="ex-filtros" id="g-estados" role="group" aria-label="Estado"></div>
+        <div id="g-explorador"></div>
+      </div>
+    </aside>
+
+    <main class="centro">
+      <!-- Escenario: quién está hablando y los controles de lectura -->
+      <section class="tarjeta escenario" id="escenario" aria-label="Escenario">
+        <div class="av-marco"><img id="av-img" alt=""></div>
+        <div class="av-datos">
+          <div class="av-nombre"><b id="av-nombre"></b> <small id="av-tono"></small></div>
+          <div class="controles">
+            <button class="btn principal" id="c-leer" title="Ctrl + Enter">▶ Leer</button>
+            <button class="btn" id="c-pausar" disabled>⏸ Pausar</button>
+            <button class="btn" id="c-detener" disabled>⏹ Detener</button>
+            <button class="btn" id="c-atras" disabled aria-label="Parte anterior" title="Parte anterior">⏮</button>
+            <button class="btn" id="c-adelante" disabled aria-label="Parte siguiente" title="Parte siguiente">⏭</button>
+            <label class="vel">Velocidad <b id="c-vel-n">normal</b><input type="range" id="c-velocidad" min="0.7" max="1.3" step="0.05" value="1"></label>
+          </div>
+          <p class="meta" id="c-estado" role="status"></p>
+        </div>
+      </section>
+
+      <!-- Vista: guiones -->
+      <section class="tarjeta" id="vista-guiones">
+        <div id="g-cabeza"><div class="vacio"><span class="grande">📖</span>Elige un documento.</div></div>
+        <div id="g-notas"></div>
+        <div id="g-hoja"></div>
+        <div class="g-barra" id="g-barra"></div>
+      </section>
+
+      <!-- Vista: texto libre -->
+      <section class="rejilla" id="vista-libre" hidden>
+        <div class="tarjeta">
+          <div class="l-marcas">
+            <button class="btn chico" data-lmarca="[pausa]" title="1 segundo de silencio">⏱ Pausa</button>
+            <button class="btn chico" data-lmarca="[pausa 3]" title="Cambia el 3 por los segundos que quieras">⏱ 3 s</button>
+            <button class="btn chico" data-lenvolver="**|**"><b>Énfasis</b></button>
+            <select id="l-tono" title="Selecciona un texto y elige cómo decirlo"><option value="">🎭 Tono…</option></select>
+            <select id="l-actor" title="Quién lee lo que sigue"><option value="">🧑 Personaje…</option></select>
+            <button class="btn chico" data-lenvolver="[lento]|[normal]">🐢 Lento</button>
+            <button class="btn chico" data-lenvolver="[rápido]|[normal]">🐇 Rápido</button>
+            <button class="btn chico peligro" id="l-limpiar" style="margin-left:auto">Limpiar</button>
+          </div>
+          <textarea id="l-texto" maxlength="60000" aria-label="Texto para leer" placeholder="Pega aquí tu texto…"></textarea>
+        </div>
+        <div>
+          <div class="tarjeta">
+            <h2>👀 Así se va a leer <span class="meta" id="l-resumen"></span></h2>
+            <p class="ayuda">Haz clic en una parte para leer desde ahí.</p>
+            <div id="l-partes"></div>
+            <p class="meta" id="l-ignoradas"></p>
+          </div>
+          <details class="tarjeta plegable"><summary>Marcas que puedes usar</summary>
+            <table class="l-ayuda">
+              <tr><td><code>[pausa]</code> <code>[pausa 3]</code></td><td>Silencio de 1 segundo, o de los que pongas. También <code>[pausa corta]</code> y <code>[pausa larga]</code>.</td></tr>
+              <tr><td><code>[susurro]</code></td><td>Cambia el tono hasta otro tono o hasta <code>[normal]</code>. La lista está en «Tono».</td></tr>
+              <tr><td><code>[lento]</code> <code>[rápido]</code></td><td>Cambia la velocidad hasta <code>[normal]</code>.</td></tr>
+              <tr><td><code>**palabra**</code></td><td>Se ve resaltada; la voz la lee normal.</td></tr>
+              <tr><td><code>[ESCENA: narradora]</code></td><td>Desde ahí lee ese personaje.</td></tr>
+              <tr><td><code>[ACTOR: presentador]</code></td><td>Solo el párrafo de abajo lo lee ese personaje.</td></tr>
+              <tr><td><code>[TONO: misterio]</code> <code>[PAUSA: 2]</code></td><td>Tono o silencio solo para el párrafo de abajo.</td></tr>
+              <tr><td><code># Título</code></td><td>Lo lee y deja una pausa antes y después.</td></tr>
+              <tr><td><code>---</code></td><td>Pausa de cambio de tema.</td></tr>
+              <tr><td><code>// nota</code></td><td>No se lee. Tampoco otras marcas como <code>[FONDO: …]</code> o <code>[SUSTO: …]</code>.</td></tr>
+            </table>
+          </details>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="pie">Gratis y sin fines de lucro. Parte de la Pokédex del Profe Mike, un proyecto de fans no afiliado con Nintendo, Game Freak ni The Pokémon Company.
+    Las voces son las de tu navegador. · <a href="https://ko-fi.com/profemike" target="_blank" rel="noopener">☕ Apoya al creador</a></footer>
+
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <!-- Nuevo documento -->
+  <dialog id="d-nuevo" class="dialogo">
+    <form method="dialog" id="f-nuevo">
+      <h2>＋ Nuevo documento</h2>
+      <label class="campo"><span>Título</span><input type="text" id="n-titulo" maxlength="90" required></label>
+      <div class="dos">
+        <label class="campo"><span>Carpeta</span><select id="n-tipo"></select></label>
+        <label class="campo"><span>Día</span><input type="date" id="n-dia" required></label>
+      </div>
+      <label class="campo"><span>Texto (pégalo aquí o abre un archivo .txt o .md)</span><textarea id="n-texto" rows="9"></textarea></label>
+      <input type="file" id="n-archivo" accept=".txt,.md,text/plain">
+      <div class="fila"><button class="btn principal" value="si">Crear</button><button class="btn" value="no" formnovalidate>Cancelar</button></div>
+    </form>
+  </dialog>
+
+  <!-- Copia de seguridad -->
+  <dialog id="d-copia" class="dialogo">
+    <form method="dialog">
+      <h2>💾 Copia de seguridad</h2>
+      <p class="ayuda">Tus documentos y ajustes viven solo en este navegador. Guarda una copia de vez en cuando, o para pasarlos a otra computadora.</p>
+      <div class="fila columna">
+        <button class="btn" type="button" id="k-exportar">⬇ Guardar copia (.json)</button>
+        <label class="btn">⬆ Abrir una copia<input type="file" id="k-importar" accept=".json,application/json" hidden></label>
+        <button class="btn" type="button" id="k-ejemplos">📖 Volver a poner los 2 ejemplos</button>
+      </div>
+      <div class="fila"><button class="btn" value="no">Cerrar</button></div>
+    </form>
+  </dialog>
+
+  <!-- Voces y avatares -->
+  <dialog id="d-ajustes" class="dialogo ancho">
+    <form method="dialog">
+      <h2>🎙️ Voces y avatares</h2>
+      <p class="ayuda">Los cambios se guardan en este navegador. Para dejarlos fijos en la carpeta, edita <code>config.js</code> (las instrucciones están en el README).</p>
+      <p class="meta" id="a-voces"></p>
+      <div id="a-actores"></div>
+      <div class="fila"><input type="text" id="a-nuevo" maxlength="30" placeholder="Nombre de un personaje nuevo"><button class="btn" type="button" id="a-agregar">＋ Agregar personaje</button></div>
+      <div class="fila"><button class="btn principal" value="no">Listo</button></div>
+    </form>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="datos/ejemplos.js"></script>
+  <script src="sala.js"></script>
+</body>
+</html>

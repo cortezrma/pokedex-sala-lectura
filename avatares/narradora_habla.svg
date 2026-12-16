@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Narradora de ejemplo: una lechuza con su libro (dibujo original). Cámbiala por tu propio avatar: ver README. -->
+  <rect width="200" height="200" fill="#23304a"/>
+  <circle cx="100" cy="100" r="92" fill="#2e3f63"/>
+  <circle cx="158" cy="46" r="14" fill="#f6e7a8"/><circle cx="164" cy="42" r="12" fill="#2e3f63"/>
+  <path d="M52 70l10-34 22 22zM148 70l-10-34-22 22z" fill="#8a6a4f"/>
+  <ellipse cx="100" cy="122" rx="62" ry="66" fill="#a07e5e"/>
+  <ellipse cx="100" cy="140" rx="40" ry="42" fill="#e9d6b8"/>
+  <circle cx="76" cy="92" r="24" fill="#f4ead6"/><circle cx="124" cy="92" r="24" fill="#f4ead6"/>
+  <circle cx="78" cy="94" r="11" fill="#2b2b2b"/><circle cx="122" cy="94" r="11" fill="#2b2b2b"/>
+  <circle cx="82" cy="90" r="4" fill="#fff"/><circle cx="126" cy="90" r="4" fill="#fff"/>
+  <path d="M92 108l8 6 8-6z" fill="#f0a830"/><path d="M93 116l7 12 7-12z" fill="#d4891c"/>
+  <path d="M58 176l42-14 42 14-42 10z" fill="#c0392b"/><path d="M100 162v24" stroke="#7b241c" stroke-width="3"/>
+  <path d="M64 172l36-10 36 10" stroke="#f4ead6" stroke-width="3" fill="none"/>
+</svg>
